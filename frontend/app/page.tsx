@@ -43,7 +43,6 @@ const features = [
 export default function Home() {
   return (
     <main className="text-ink">
-      {/* Header + hero */}
       <Container>
         <header className="flex flex-row items-center justify-between py-6">
           <div className="flex items-center gap-2.5 font-display text-2xl font-bold">
@@ -51,12 +50,17 @@ export default function Home() {
             StudySync
           </div>
           <nav className="flex items-center gap-7 text-[15px] font-medium">
-            <Link href="#features" className="hover:text-brand">Features</Link>
-            <Link href="#how" className="hover:text-brand">How it works</Link>
-            <Link href="#accuracy" className="hover:text-brand">Accuracy</Link>
+            <Link href="#features" className="hover:text-brand">
+              Features
+            </Link>
+            <Link href="#how" className="hover:text-brand">
+              How it works
+            </Link>
+            <Link href="#accuracy" className="hover:text-brand">
+              Accuracy
+            </Link>
           </nav>
         </header>
-
         <section className="grid items-center gap-14 py-10 md:grid-cols-2">
           <div className="flex flex-col items-start gap-6">
             <span className="rounded-full bg-brand-tint px-3 py-1.5 text-sm font-semibold text-brand-dark">
@@ -85,8 +89,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-
-          {/* Right column: upload + quiz preview */}
           <div
             id="upload"
             className="flex flex-col gap-4 rounded-2xl border border-surface-border bg-white p-6 shadow-xl"
@@ -105,7 +107,6 @@ export default function Home() {
                 Converted to markdown
               </span>
             </div>
-
             <div className="rounded-2xl bg-surface p-5">
               <p className="mb-2 text-xs font-semibold tracking-widest text-brand">
                 PRACTICE QUIZ · QUESTION 1
@@ -129,8 +130,6 @@ export default function Home() {
           </div>
         </section>
       </Container>
-
-      {/* How it works: full-width dark band, centered inner content */}
       <section id="how" className="bg-ink py-18 text-white">
         <Container>
           <h2 className="mb-10 font-display text-4xl font-bold tracking-tight">
@@ -149,8 +148,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-
-      {/* Features */}
       <Container>
         <section id="features" className="py-20">
           <h2 className="mb-3 font-display text-4xl font-bold tracking-tight">
@@ -172,8 +169,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        {/* Accuracy */}
         <section
           id="accuracy"
           className="mb-20 grid items-center gap-8 rounded-3xl bg-brand-tint p-12 md:grid-cols-2"
@@ -198,8 +193,6 @@ export default function Home() {
           </div>
         </section>
       </Container>
-
-      {/* Footer */}
       <footer className="border-t border-surface-line py-8 text-center text-sm text-ink-muted">
         StudySync · Built by students, for students
       </footer>
