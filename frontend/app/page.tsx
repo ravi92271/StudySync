@@ -76,10 +76,10 @@ export default function Home() {
             </p>
             <div className="flex flex-row flex-wrap gap-4">
               <Link
-                href="#upload"
+                href="/workspace"
                 className="rounded-xl bg-brand px-7 py-4 font-semibold text-white hover:bg-brand-dark"
               >
-                Upload your notes
+                Open workspace
               </Link>
               <Link
                 href="#how"
