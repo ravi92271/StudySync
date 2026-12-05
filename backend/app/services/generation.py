@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from fastapi import HTTPException
 from pydantic import BaseModel, ValidationError
 
-def generate_material(notes: str) -> Materials:
+def generate_material(notes: str) -> Materials | None:
     if not notes.strip():
         raise HTTPException(status_code=400, detail="Notes cannot be empty")
 
@@ -48,6 +48,7 @@ def generate_material(notes: str) -> Materials:
         - Return only valid JSON. Do not wrap it in Markdown code fences.
     """
 
+    # Try multiple times since for some reason there's always some sort of issue the first time around.
     for attempt in range(3):
         try:
             raw = model.invoke(
@@ -56,24 +57,22 @@ def generate_material(notes: str) -> Materials:
                     HumanMessage(content=f"Course materials:\n\n{notes}"),
                 ]
             )
+            # We need to verify the return type of result
+                # 1) Its a pydantic model so use .model_dump() and .model_validate() to validate its a Materials model
+                # 2) It's already a dictionary so then we validate it directly
             if isinstance(raw, BaseModel):
                 result = Materials.model_validate(raw.model_dump())
             elif isinstance(raw, dict):
                 result = Materials.model_validate(raw)
             else:
-                raise ValueError("Ollama did not return study materials")
+                raise ValueError("No study materials returned")
 
-            if len(notes) > 1000 and not result.quiz:
-                raise ValueError("No quiz questions were generated")
             for question in result.quiz:
                 if not 0 <= question.correct_index < len(question.choices):
-                    raise ValueError("Generated answer index is out of bounds")
+                    raise ValueError("Out of bounds")
                 if not question.source_excerpt.strip():
-                    raise ValueError("Generated source excerpt is empty")
+                    raise ValueError("Source excerpt is empty")
             return result
         except (ValidationError, ValueError) as exc:
             if attempt == 2:
-                raise HTTPException(
-                    status_code=502,
-                    detail="Could not generate valid study materials. Try a shorter document.",
-                ) from exc
+                raise HTTPException(status_code=502, detail="Could not generate valid study materials. Try a shorter document.") from exc
