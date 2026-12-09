@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers.documents import router as documents_router
+from app.routers.folders import router as folders_router
 
 app = FastAPI(title = "StudySync")
 
@@ -14,6 +15,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(documents_router)
+app.include_router(folders_router)
 
 @app.get("/")
 def root():
