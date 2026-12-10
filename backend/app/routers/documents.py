@@ -28,6 +28,7 @@ def document_response(row: sqlite3.Row) -> dict:
 
 @router.get("/{document_id}", response_model=DocumentResponse)
 def get_document(document_id: int):
+    # Finds a specific document
     conn = connect()
     try:
         doc = conn.execute("""
@@ -43,6 +44,7 @@ def get_document(document_id: int):
 
 @router.get("", response_model=list[DocumentResponse])
 def get_documents():
+    # Returns the full document list
     conn = connect()
     try:
         docs = conn.execute("""
@@ -59,6 +61,7 @@ def check_folder(conn: sqlite3.Connection, folder_id: int | None) -> None:
         raise HTTPException(status_code=404, detail="Folder not found")
 
 def save_document(filename: str, class_name: str, text: str, folder_id: int | None = None) -> dict:
+    # Saves a document into a specific folder
     conn = connect()
     try:
         check_folder(conn, folder_id)
@@ -101,6 +104,8 @@ async def upload_document(
     class_name: str = Form(...),
     folder_id: int | None = Form(None),
 ):
+    # Upload any type of document excluding ppt and doc (depreciated, use pptx or docx)
+    
     filename = file.filename or ""
     if not class_name.strip():
         raise HTTPException(status_code=400, detail="Class name cannot be empty")
