@@ -7,6 +7,7 @@ class Question(BaseModel):
     explanation: str
     source_excerpt: str
 
+# This is the schema of essentially what needs to be in this app. All of this is generated in generation.py (generate_material func)
 class Materials(BaseModel):
     summary: str
     study_guide: str

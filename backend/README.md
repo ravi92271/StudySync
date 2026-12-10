@@ -1,0 +1,1 @@
+See the [StudySync README](../README.md) for setup, API usage, implementation, and local-model instructions. Run the API from this directory with `uv sync` followed by `uv run uvicorn app.main:app --reload`. Interactive endpoint documentation is available at http://127.0.0.1:8000/docs.
