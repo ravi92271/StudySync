@@ -111,8 +111,8 @@ async def upload_document(
         raise HTTPException(status_code=400, detail="Class name cannot be empty")
 
     suffix = Path(filename).suffix.lower()
-    if suffix == ".ppt":
-        raise HTTPException(status_code=400, detail="Old .ppt files are not supported. Save it as .pptx and try again.")
+    if suffix == ".ppt" or suffix == "doc":
+        raise HTTPException(status_code=400, detail="Old .ppt files are not supported nor is doc. Save it as .pptx or docx and try again.")
     if suffix not in {".txt", ".md", ".pdf", ".docx", ".pptx"}:
         raise HTTPException(status_code=400, detail="Unsupported file type")
 
